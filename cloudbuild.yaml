@@ -5,8 +5,9 @@ steps:
   args:
   - -c
   - |-
-    docker build -t europe-west1-docker.pkg.dev/aidodev/pigen-develop/webapp_dev:latest .
-    docker push europe-west1-docker.pkg.dev/aidodev/pigen-develop/webapp_dev:latest
+    docker build -t {{.Plugins.WEBAPP_AR_DEV.repository_url}}/webapp_dev:latest .
+    docker push {{.Plugins.WEBAPP_AR_DEV.repository_url}}/webapp_dev:latest
+    testing it
 - id: google-cloud-run
   name: gcr.io/cloud-builders/gcloud
   entrypoint: sh
@@ -17,6 +18,6 @@ steps:
       --region=europe-west1 \
       --set-secrets=AUTH0_BASE_URL=WEBAPP_DEV_AUTH0_BASE_URL:latest \
       --set-secrets=AUTH0_SECRET=WEBAPP_DEV_AUTH0_SECRET:latest \
-      --image=europe-west1-docker.pkg.dev/aidodev/pigen-develop/webapp_dev:latest
+      --image={{.Plugins.WEBAPP_AR_DEV.repository_url}}/webapp_dev:latest
 options:
   logging: CLOUD_LOGGING_ONLY

@@ -8,8 +8,8 @@ plugins:
     label: WEBAPP_AR_DEV
     config:
       location: europe-west1
-      repo_id: pigen-develop
-      project_id: aidodev
+      repo_id: {{.ENV.AR_REPO_ID}}
+      project_id: az-bot-406614
       description: this is pigen develop repo
     output:
       repository_url: null
@@ -23,7 +23,7 @@ plugins:
     label: WEBAPP_CLOUD_RUN_DEV
     config:
         location: europe-west1
-        project_id: aidodev
+        project_id: az-bot-406614
         service_name: webapp-dev
         unauthenticated: true
     output:
@@ -32,23 +32,23 @@ plugins:
 
 # This is a Secret Manager plugin
 # Secret Manager is a secure and convenient way to store API keys, passwords, certificates, and other sensitive data.
-- id: secret_manager
-  repo_url: https://github.com/pigen-plugins/secret-manager
-  version: v0.1.4
-  plugin:
-    label: WEBAPP_SM_DEV
-    config:
-        project_id: aidodev
-        prefix: WEBAPP_DEV
-        secrets:
-          # I'm using ;env;pigen file to pass secret values
-          # GOOGLE_API_KEY: {{.ENV.GOOGLE_API_KEY}}
-          AUTH0_SECRET : {{.ENV.AUTH0_SECRET}}
-          AUTH0_BASE_URL: {{.ENV.AUTH0_BASE_URL}}
-          # AUTH0_ISSUER_BASE_URL: {{.ENV.AUTH0_ISSUER_BASE_URL}}
-          # AUTH0_CLIENT_ID: {{.ENV.AUTH0_CLIENT_ID}}
-          # AUTH0_CLIENT_SECRET: {{.ENV.AUTH0_CLIENT_SECRET}}
-          # NEXT_PUBLIC_BACKEND_URL: {{.ENV.NEXT_PUBLIC_BACKEND_URL}}
-    output:
-      secrets_list: []
-      prefix:
+# - id: secret_manager
+#   repo_url: https://github.com/pigen-plugins/secret-manager
+#   version: v0.1.4
+#   plugin:
+#     label: WEBAPP_SM_DEV
+#     config:
+#         project_id: aidodev
+#         prefix: WEBAPP_DEV
+#         secrets:
+#           # I'm using ;env;pigen file to pass secret values
+#           # GOOGLE_API_KEY: {{.ENV.GOOGLE_API_KEY}}
+#           AUTH0_SECRET : {{.ENV.AUTH0_SECRET}}
+#           AUTH0_BASE_URL: {{.ENV.AUTH0_BASE_URL}}
+#           # AUTH0_ISSUER_BASE_URL: {{.ENV.AUTH0_ISSUER_BASE_URL}}
+#           # AUTH0_CLIENT_ID: {{.ENV.AUTH0_CLIENT_ID}}
+#           # AUTH0_CLIENT_SECRET: {{.ENV.AUTH0_CLIENT_SECRET}}
+#           # NEXT_PUBLIC_BACKEND_URL: {{.ENV.NEXT_PUBLIC_BACKEND_URL}}
+#     output:
+#       secrets_list: []
+#       prefix:

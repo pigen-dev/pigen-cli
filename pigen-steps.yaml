@@ -1,13 +1,13 @@
 type: cloudbuild
-version: v1.1.1
+version: v1.1.4
 repo_url: https://github.com/pigen-dev/cloudbuild-plugin
 config:
   deployment:
     #NOTE: The project_number should be set in the format of a string ( "775465758731" not 775465758731 )
-    project_number: "775465758731"
-    project_id: aidodev
+    project_number: "690231807599"
+    project_id: az-bot-406614
     project_region: "europe-west1"
-  github_url: https://github.com/pigen-dev/webapp.git
+  github_url: https://github.com/aidocons/pfe-demo.git
   target_branch: "^develop$"
 
 

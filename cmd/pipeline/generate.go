@@ -10,6 +10,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var input_file string
+var output_file string
+
 // generateCmd represents the generate command
 var generateCmd = &cobra.Command{
 	Use:   "generate",
@@ -21,7 +24,10 @@ Cobra is a CLI library for Go that empowers applications.
 This application is a tool to generate the needed files
 to quickly create a Cobra application.`,
 	Run: func(cmd *cobra.Command, args []string) {
-		err := pipeline.GenerateScript("pigen-steps.yaml")
+		if output_file == "" {
+			output_file = input_file
+		}
+		err := pipeline.GenerateScript(input_file, output_file)
 		if err != nil {
 			fmt.Println("Error generating script:", err)
 		} else {
@@ -40,5 +46,7 @@ func init() {
 
 	// Cobra supports local flags which will only run when this command
 	// is called directly, e.g.:
-	// generateCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
+	generateCmd.Flags().StringVarP(&input_file, "input", "i", "", "your cicd script file")
+	generateCmd.Flags().StringVarP(&output_file, "output", "o", "", "result cicd script file")
+	generateCmd.MarkFlagRequired("input")
 }

@@ -23,20 +23,24 @@ type GenerateScriptResponse struct {
 }
 
 
-func GenerateScript(pigenStepsPath string) error {
-	yamlFile, err := helpers.ReadYamlFile(pigenStepsPath)
+func GenerateScript(inputFilePath, outputFilePath string) error {
+	yamlFile, err := helpers.ReadYamlFile(inputFilePath)
 	if err != nil {
-		return fmt.Errorf("failed to read pigen steps file: %w", err)
+		return fmt.Errorf("failed to read cicd file: %w", err)
 	}
 	// Replace the plugin outputs in the pigen file
 	yamlFile, err = plugin.PigenFileParser(yamlFile)
 	if err != nil {
 		return fmt.Errorf("failed to replace secrets: %w", err)
 	}
-	err = generate(yamlFile)
+	err = os.WriteFile(outputFilePath, yamlFile, 0644)
 	if err != nil {
-		return fmt.Errorf("failed to generate script: %w", err)
+		fmt.Println("Error writing file:", err)
 	}
+	// err = generate(yamlFile)
+	// if err != nil {
+	// 	return fmt.Errorf("failed to generate script: %w", err)
+	// }
 	return nil
 }
 
